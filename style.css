@@ -1,0 +1,937 @@
+/* =========================================================
+   PORTFOLIO STYLESHEET
+   ---------------------------------------------------------
+   Theme: calm, professional dark navy with one muted blue
+   accent. No gradients on text, no glow effects.
+
+   HOW TO CUSTOMIZE:
+   1. Change colors and sizes in the ":root" block below.
+      Every color on the site comes from those variables.
+   2. Layouts use Flexbox (rows) and Grid (card layouts).
+   3. Responsive rules are at the bottom (@media sections).
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. DESIGN TOKENS (EDIT HERE TO CHANGE THE LOOK)
+   --------------------------------------------------------- */
+:root {
+  /* Background colors (deep navy / charcoal) */
+  --bg: #0f1520;
+  --bg-soft: #131b29;
+  --surface: #182132;
+  --surface-hover: #1c2639;
+
+  /* Text colors */
+  --text: #e4e8ef;
+  --muted: #96a1b5;
+
+  /* Accent colors (muted steel blue) */
+  --accent: #7ea6d9;          /* links, labels, small highlights */
+  --accent-strong: #3f6fb0;   /* button background */
+  --accent-strong-hover: #4a7bbf;
+
+  /* Borders and shadows (subtle) */
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(126, 166, 217, 0.4);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.32);
+
+  /* Shape and spacing */
+  --radius: 16px;
+  --radius-small: 10px;
+  --container: 1120px;
+  --header-height: 68px;
+
+  /* Font: uses the font already installed on the visitor's device */
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ---------------------------------------------------------
+   2. RESET AND BASE STYLES
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #a9c4e8;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Clear outline for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  padding: 10px 16px;
+  background: var(--accent-strong);
+  color: #fff;
+  border-radius: var(--radius-small);
+  z-index: 200;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+
+/* ---------------------------------------------------------
+   3. LAYOUT HELPERS
+   --------------------------------------------------------- */
+.container {
+  width: min(100% - 40px, var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 96px 0;
+  /* Keeps section titles from hiding under the sticky header */
+  scroll-margin-top: var(--header-height);
+}
+
+.section-alt {
+  background: var(--bg-soft);
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-header h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+}
+
+/* Small solid line under each section title */
+.section-header h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.sub-heading {
+  margin-bottom: 18px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sub-heading-spaced {
+  margin-top: 40px;
+}
+
+
+/* ---------------------------------------------------------
+   4. REUSABLE COMPONENTS (cards, badges, buttons)
+   --------------------------------------------------------- */
+
+/* Card: used for skills, projects, education, etc. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  background: var(--surface-hover);
+}
+
+/* Badge: small rounded labels for skills and technologies */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  padding: 5px 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #c3cde0;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.badge:hover {
+  color: var(--text);
+  background: rgba(126, 166, 217, 0.12);
+  border-color: var(--border-strong);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 11px 26px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent-strong);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  color: #fff;
+  background: var(--accent-strong-hover);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.btn-outline:hover {
+  color: var(--text);
+  background: rgba(126, 166, 217, 0.1);
+  border-color: var(--accent);
+}
+
+.btn-small {
+  padding: 7px 16px;
+  font-size: 0.85rem;
+}
+
+
+/* ---------------------------------------------------------
+   5. HEADER AND NAVIGATION
+   --------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 21, 32, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.main-nav a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+/* The "Contact" link is styled like a button */
+.main-nav .nav-cta {
+  margin-left: 8px;
+  color: #fff;
+  background: var(--accent-strong);
+}
+
+.main-nav .nav-cta:hover {
+  color: #fff;
+  background: var(--accent-strong-hover);
+}
+
+
+/* ---------------------------------------------------------
+   6. HERO SECTION
+   --------------------------------------------------------- */
+.hero {
+  padding: 104px 0 112px;
+  scroll-margin-top: var(--header-height);
+  /* One very soft light patch behind the content */
+  background:
+    radial-gradient(circle at 80% 25%, rgba(126, 166, 217, 0.08), transparent 50%),
+    var(--bg);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero-role {
+  margin-top: 10px;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-summary {
+  max-width: 540px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.social-links a {
+  display: inline-block;
+  padding: 5px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.social-links a:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: rgba(126, 166, 217, 0.08);
+}
+
+/* Initials badge: a simple ring with the initials inside */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar {
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  padding: 8px;
+  border-radius: 50%;
+  border: 2px solid rgba(126, 166, 217, 0.35);
+}
+
+.avatar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.avatar-inner span {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+
+/* ---------------------------------------------------------
+   7. ABOUT SECTION
+   --------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.about-text p + p {
+  margin-top: 18px;
+}
+
+.about-card dl div + div {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.about-card dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about-card dd {
+  margin-top: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   8. SKILLS SECTION
+   A 6-column grid: first row has 3 cards (2 columns each),
+   second row has 2 cards (3 columns each).
+   --------------------------------------------------------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+.skill-card {
+  grid-column: span 2;
+}
+
+.skill-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.skill-head h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(126, 166, 217, 0.12);
+  border: 1px solid rgba(126, 166, 217, 0.25);
+  border-radius: 10px;
+}
+
+
+/* ---------------------------------------------------------
+   9. PROJECTS SECTION
+   Two columns on desktop, one column on phones.
+   --------------------------------------------------------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;            /* the banner touches the card edges */
+  overflow: hidden;      /* keeps the banner inside rounded corners */
+}
+
+/* Muted banner at the top of each project card */
+.project-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(200, 214, 235, 0.8);
+  background: linear-gradient(135deg, #1b2840, #24365a);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+}
+
+.project-body h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.project-body p {
+  color: var(--muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;      /* pushes the buttons to the bottom of the card */
+  padding-top: 8px;
+}
+
+/* Dashed card that reserves space for future projects */
+.project-placeholder {
+  grid-column: 1 / -1;   /* spans the full width */
+  justify-content: center;
+  text-align: center;
+  background: transparent;
+  border: 2px dashed rgba(148, 163, 184, 0.3);
+  box-shadow: none;
+}
+
+.project-placeholder:hover {
+  background: rgba(126, 166, 217, 0.04);
+  box-shadow: none;
+}
+
+.project-placeholder .project-body {
+  flex: none;
+  padding: 32px 26px;
+}
+
+
+/* ---------------------------------------------------------
+   10. EDUCATION SECTION
+   --------------------------------------------------------- */
+.edu-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  border-left: 3px solid var(--accent);
+}
+
+.edu-main h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.edu-degree {
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.edu-year {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.edu-courses h4 {
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+/* ---------------------------------------------------------
+   11. ACHIEVEMENTS, CERTIFICATIONS AND LEARNING
+   --------------------------------------------------------- */
+.learning-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.achievement-card {
+  border-left: 3px solid var(--accent);
+}
+
+.cert-card + .cert-card {
+  margin-top: 18px;
+}
+
+.achievement-card h4,
+.cert-card h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.achievement-card p,
+.cert-card p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+/* ---------------------------------------------------------
+   12. CONTACT SECTION
+   --------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-intro {
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  word-break: break-word;
+}
+
+.contact-list li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.contact-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Form: should stay still while typing */
+.contact-form:hover {
+  transform: none;
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #5f6c88;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(126, 166, 217, 0.2);
+}
+
+
+/* ---------------------------------------------------------
+   13. FOOTER
+   --------------------------------------------------------- */
+.site-footer {
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+/* ---------- Tablets and small laptops (up to 900px) ---------- */
+@media (max-width: 900px) {
+  :root {
+    --header-height: 118px; /* header is taller because the menu moves below the logo */
+  }
+
+  /* Header: logo on top, scrollable menu row below */
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .main-nav {
+    width: 100%;
+    overflow-x: auto;              /* swipe sideways if links do not fit */
+    scrollbar-width: none;         /* hide scrollbar (Firefox) */
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;                 /* hide scrollbar (Chrome, Safari) */
+  }
+
+  .main-nav ul {
+    width: max-content;
+  }
+
+  .main-nav a {
+    white-space: nowrap;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  /* Hero: stack text under the initials badge */
+  .hero {
+    padding: 64px 0 80px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .avatar {
+    width: 180px;
+  }
+
+  .hero-summary {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .social-links {
+    justify-content: center;
+  }
+
+  /* Stack two-column layouts */
+  .about-grid,
+  .edu-card,
+  .learning-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Skills: 2 columns, last card spans full width */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-card,
+  .skill-card:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  .skill-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Large phones (up to 700px): projects in one column ---------- */
+@media (max-width: 700px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Phones (up to 560px) ---------- */
+@media (max-width: 560px) {
+  .container {
+    width: min(100% - 32px, var(--container));
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .project-body {
+    padding: 22px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card:last-child {
+    grid-column: auto;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ---------- Respect users who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}

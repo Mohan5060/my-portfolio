@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =====================================================
+       BASIC PAGE SETTINGS
+       ===================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohanapriyan S | Aspiring Software Developer</title>
+  <meta name="description" content="Portfolio of Mohanapriyan S, an aspiring software developer interested in web development, cloud computing, AWS and software engineering.">
+
+  <!-- Link to the stylesheet (must be in the same folder as this file) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Lets keyboard users jump straight to the main content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- =====================================================
+       HEADER + NAVIGATION
+       Each link points to the id of a section further down.
+       On phones the menu becomes a swipeable row (CSS only).
+       ===================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Mohanapriyan S<span>.</span></a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =====================================================
+         1. HERO SECTION
+         ===================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+
+        <div class="hero-text">
+          <p class="eyebrow">Hello, I'm</p>
+
+          <h1>Mohanapriyan S</h1>
+
+          <p class="hero-role">Aspiring Software Developer</p>
+
+          <p class="hero-summary">
+            Student at Bannari Amman Institute of Technology, interested in Web Development,
+            Cloud Computing, AWS and Software Engineering. Based in India.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          </div>
+
+          <ul class="social-links" aria-label="Social links">
+            <!-- EDIT: Replace your-username with your GitHub username -->
+            <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/mohanapriyan-s-2636a7325" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:mohanapriyans.cs24@bitsathy.ac.in">Email</a></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Initials badge. EDIT: change MS if you want different initials. -->
+          <div class="avatar" aria-hidden="true">
+            <div class="avatar-inner">
+              <span>MS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         2. ABOUT ME
+         ===================================================== -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">About Me</p>
+          <h2>Get to know me</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am a student at Bannari Amman Institute of Technology, training to improve my
+              skills as a software developer. I am passionate about software development, web
+              technologies and cloud computing, and I enjoy learning new technologies.
+            </p>
+            <p>
+              I consider myself a responsible and organised person. My areas of interest include
+              gathering tech facts and building networking skills. I won first prize at
+              BIT Hackathon 2025 and I am always looking for hands-on projects that help me grow.
+            </p>
+          </div>
+
+          <!-- Quick facts card -->
+          <aside class="about-card" aria-label="Quick facts">
+            <dl>
+              <div>
+                <dt>Role</dt>
+                <dd>Aspiring Software Developer</dd>
+              </div>
+              <div>
+                <dt>Education</dt>
+                <dd>Bannari Amman Institute of Technology, 2024 &ndash; 2028</dd>
+              </div>
+              <div>
+                <dt>Interests</dt>
+                <dd>Web Development, Cloud Computing, AWS, Software Engineering, Networking</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>Tamil, English</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>India</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         3. TECHNICAL SKILLS
+         Skills are shown as badges only (no proficiency levels).
+         To add a skill: copy one <li class="badge">...</li> line.
+         ===================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Technical Skills</p>
+          <h2>Technologies I work with</h2>
+        </header>
+
+        <div class="skills-grid">
+
+          <article class="card skill-card">
+            <div class="skill-head">
+              <span class="icon" aria-hidden="true">{ }</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">Python</li>
+              <li class="badge">Java</li>
+              <li class="badge">JavaScript</li>
+              <li class="badge">C</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-head">
+              <span class="icon" aria-hidden="true">&lt;/&gt;</span>
+              <h3>Web Technologies</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">HTML</li>
+              <li class="badge">CSS</li>
+              <li class="badge">UI/UX Development</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-head">
+              <span class="icon" aria-hidden="true">DB</span>
+              <h3>Database</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">MySQL</li>
+              <li class="badge">SQL</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-head">
+              <span class="icon" aria-hidden="true">&#9729;</span>
+              <h3>Cloud &amp; Systems</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">AWS</li>
+              <li class="badge">Linux</li>
+              <li class="badge">WSL</li>
+              <li class="badge">System Administration</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <div class="skill-head">
+              <span class="icon" aria-hidden="true">&#8984;</span>
+              <h3>Tools</h3>
+            </div>
+            <ul class="badges">
+              <li class="badge">Git</li>
+              <li class="badge">GitHub</li>
+              <li class="badge">VS Code</li>
+              <li class="badge">Visual Studio</li>
+              <li class="badge">MS Office</li>
+              <li class="badge">Canva</li>
+              <li class="badge">Google Studio</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         4. PROJECTS
+         To add a project: copy a whole <article class="card project-card">
+         block and change the text and links.
+         ===================================================== -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Projects</p>
+          <h2>Things I have built</h2>
+        </header>
+
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <article class="card project-card">
+            <div class="project-banner" aria-hidden="true">
+              <span>ST</span>
+            </div>
+            <div class="project-body">
+              <h3>Sports Talent Platform</h3>
+              <p>
+                A platform focused on sports talent discovery. It includes frontend
+                development and backend authentication.
+              </p>
+              <ul class="badges">
+                <li class="badge">HTML</li>
+                <li class="badge">CSS</li>
+                <li class="badge">JavaScript</li>
+                <li class="badge">Node.js</li>
+                <li class="badge">MySQL</li>
+              </ul>
+              <div class="project-links">
+                <!-- EDIT: Replace # with your repository URL -->
+                <a class="btn btn-small" href="#" target="_blank" rel="noopener noreferrer">GitHub: [Project Repository URL]</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card">
+            <div class="project-banner" aria-hidden="true">
+              <span>CT</span>
+            </div>
+            <div class="project-body">
+              <h3>Cloud-Based Sports Talent Management</h3>
+              <p>
+                A cloud-based system for managing sports talent.
+                [Add one or two lines about its main features.]
+              </p>
+              <ul class="badges">
+                <li class="badge">Cloud</li>
+                <!-- EDIT: Replace with the services and tools you used -->
+                <li class="badge">[Technology 1]</li>
+                <li class="badge">[Technology 2]</li>
+              </ul>
+              <div class="project-links">
+                <!-- EDIT: Replace # with your repository URL -->
+                <a class="btn btn-small" href="#" target="_blank" rel="noopener noreferrer">GitHub: [Project Repository URL]</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card project-card">
+            <div class="project-banner" aria-hidden="true">
+              <span>IW</span>
+            </div>
+            <div class="project-body">
+              <h3>IoT Weather Monitoring System</h3>
+              <p>
+                An IoT-based system for monitoring weather conditions.
+                [Add one or two lines about what it measures and how the data is shown.]
+              </p>
+              <ul class="badges">
+                <li class="badge">IoT</li>
+                <!-- EDIT: Replace with the hardware, languages and tools you used -->
+                <li class="badge">[Technology 1]</li>
+                <li class="badge">[Technology 2]</li>
+              </ul>
+              <div class="project-links">
+                <!-- EDIT: Replace # with your repository URL -->
+                <a class="btn btn-small" href="#" target="_blank" rel="noopener noreferrer">GitHub: [Project Repository URL]</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="card project-card">
+            <div class="project-banner" aria-hidden="true">
+              <span>SS</span>
+            </div>
+            <div class="project-body">
+              <h3>StockSenseAI</h3>
+              <p>
+                A stock analysis application that displays stock information, analysis,
+                charts and profit/loss insights.
+              </p>
+              <ul class="badges">
+                <li class="badge">Python</li>
+                <li class="badge">Streamlit</li>
+                <li class="badge">Groq API</li>
+                <li class="badge">Market Data APIs</li>
+              </ul>
+              <div class="project-links">
+                <!-- EDIT: Replace # with your repository URL -->
+                <a class="btn btn-small" href="#" target="_blank" rel="noopener noreferrer">GitHub: [Project Repository URL]</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Space for future projects.
+               Copy a project card above and paste it here when ready,
+               then delete this placeholder card. -->
+          <article class="card project-card project-placeholder">
+            <div class="project-body">
+              <h3>More projects coming soon</h3>
+              <p>[Space reserved for your next project]</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         5. EDUCATION
+         ===================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Education</p>
+          <h2>My academic background</h2>
+        </header>
+
+        <article class="card edu-card">
+          <div class="edu-main">
+            <h3>Bannari Amman Institute of Technology</h3>
+            <!-- EDIT: Add your degree and department -->
+            <p class="edu-degree">[Degree and Department]</p>
+            <p class="edu-year">2024 &ndash; 2028</p>
+            <!-- EDIT: Update this to your latest CGPA -->
+            <p class="edu-year">CGPA: 7.30</p>
+          </div>
+
+          <div class="edu-courses">
+            <h4>Relevant Coursework</h4>
+            <ul class="badges">
+              <li class="badge">Programming</li>
+              <li class="badge">Database Management Systems</li>
+              <li class="badge">Computer Networks</li>
+              <li class="badge">Cloud Computing</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         6. ACHIEVEMENTS, CERTIFICATIONS AND LEARNING
+         ===================================================== -->
+    <section id="learning" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Achievements &amp; Learning</p>
+          <h2>Always learning</h2>
+        </header>
+
+        <div class="learning-grid">
+
+          <div class="learning-main">
+
+            <!-- Achievements -->
+            <h3 class="sub-heading">Achievements</h3>
+            <article class="card achievement-card">
+              <h4>BIT Hackathon 2025 (S1) &ndash; First Prize</h4>
+              <p>Participated in BIT Hackathon 2025 and won first prize.</p>
+            </article>
+
+            <!-- Certifications: copy one <article> to add more -->
+            <h3 class="sub-heading sub-heading-spaced">Certifications &amp; Courses</h3>
+            <article class="card cert-card">
+              <h4>Python for Data Science</h4>
+              <!-- EDIT: Replace [Year] with the year you completed it -->
+              <p>NPTEL &middot; [Year]</p>
+            </article>
+
+            <article class="card cert-card">
+              <h4>[Certification or Course Name]</h4>
+              <p>[Issuing Organization] &middot; [Year]</p>
+            </article>
+          </div>
+
+          <!-- Currently learning -->
+          <div class="learn-now">
+            <h3 class="sub-heading">Currently Learning</h3>
+            <article class="card">
+              <!-- EDIT: Replace with technologies you are learning right now -->
+              <ul class="badges">
+                <li class="badge">[Technology 1]</li>
+                <li class="badge">[Technology 2]</li>
+                <li class="badge">[Technology 3]</li>
+              </ul>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         7. CONTACT
+         ===================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-label">Contact</p>
+          <h2>Let's connect</h2>
+        </header>
+
+        <div class="contact-grid">
+
+          <!-- Contact links -->
+          <div class="contact-info">
+            <p class="contact-intro">
+              I am open to internships, learning opportunities and collaboration.
+              Feel free to reach out.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Email</span>
+                <a href="mailto:mohanapriyans.cs24@bitsathy.ac.in">mohanapriyans.cs24@bitsathy.ac.in</a>
+              </li>
+              <li>
+                <span class="contact-label">Phone</span>
+                <!-- Delete this whole <li> if you do not want your number public -->
+                <a href="tel:+918056395453">8056395453</a>
+              </li>
+              <li>
+                <span class="contact-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/mohanapriyan-s-2636a7325" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohanapriyan-s-2636a7325</a>
+              </li>
+              <li>
+                <span class="contact-label">GitHub</span>
+                <!-- EDIT: change BOTH the href and the visible text -->
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">[Your GitHub Profile URL]</a>
+              </li>
+              <li>
+                <span class="contact-label">Location</span>
+                <span>India</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact form (frontend only, no JavaScript).
+               It opens the visitor's email app with the message filled in. -->
+          <form class="contact-form card"
+                action="mailto:mohanapriyans.cs24@bitsathy.ac.in"
+                method="post"
+                enctype="text/plain">
+
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+       EDIT: Update the year when needed
+       ===================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mohanapriyan S. All rights reserved.</p>
+      <a href="#home">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+</body>
+</html>
